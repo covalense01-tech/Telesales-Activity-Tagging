@@ -1,0 +1,1493 @@
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 1em;
+            font-size: 15px;
+            color: #ff0000;
+            background-color: #e3e3e3;
+        }
+        
+        input:focus {
+            outline: 0;
+            border: 2px solid #ff0000;
+        }
+        
+        select {
+            height: 3.4em;
+            line-height: 2;
+            margin-bottom: 10px;
+        }
+        
+        select:first-of-type {
+            border-top-left-radius: 3px;
+            border-bottom-left-radius: 3px;
+        }
+        
+        select:last-of-type {
+            border-top-right-radius: 3px;
+            border-bottom-right-radius: 3px;
+        }
+        
+        select:focus,
+        select:active {
+            outline: 0;
+            border: 2px solid #ff0000;
+        }
+        
+        select option {
+            background-color: #b4b4b4;
+            color: #000000;
+        }
+        
+        select optgroup {
+            background-color: #b4b4b4;
+            color: #000000;
+        }
+        
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1em 2em 2em 3em;
+            padding-right: 10px;
+            padding-top: 100px;
+            width: 150%;
+            margin: 0 auto;
+            background-color: #fff;
+            border-radius: 4.2px;
+            box-shadow: 0px 3px 10px -2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .row {
+            zoom: 1;
+        }
+        
+        .row:before,
+        .row:after {
+            content: "";
+            display: table;
+        }
+        
+        .row:after {
+            clear: both;
+        }
+        
+        .col-half {
+            padding-right: 10px;
+            float: left;
+            width: 50%;
+        }
+        
+        .col-half:last-of-type {
+            padding-right: 0;
+        }
+        
+        .col-third {
+            padding-right: 10px;
+            float: left;
+            width: 33.33333333%;
+        }
+        
+        .col-third:last-of-type {
+            padding-right: 0;
+        }
+        
+        @media only screen and (max-width: 540px) {
+            .col-half {
+                width: 100%;
+                padding-right: 0;
+            }
+        }
+        
+        .input-field label {
+            color: #000000;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .input-field input {
+            margin-bottom: 10px;
+            width: 100%;
+        }
+        
+        .input-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            width: 100%;
+        }
+        
+        .input-with-icon input {
+            flex-grow: 1;
+            margin-right: 10px;
+        }
+        
+        .main {
+            display: flex;
+            height: 75vh;
+            min-height: 500px;
+            padding: 10px;
+            margin-top: 50px;
+            align-items: center;
+        }
+        
+        .container2 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            margin: 0 1% 0px 15%;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 3px 10px -2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        input[type='number']::-webkit-inner-spin-button,
+        input[type='number']::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        #addicon {
+            margin-left: 1px;
+            padding: 5px 10px 20px 10px;
+            background-color: #00cc0a;
+            color: white;
+            height: 20px;
+            border-radius: 45%;
+        }
+        
+        #closeicon1,
+        #closeicon2 {
+            margin-left: 1px;
+            height: 30px;
+            padding: 5px 10px 20px 10px;
+            background-color: #e40000;
+            color: white;
+            border-radius: 45%;
+        }
+        
+        .input-field-with-icon {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        
+        .column {
+            float: left;
+            padding: 10px;
+        }
+        
+        .column2 {
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .col {
+            float: left;
+            width: 50%;
+            text-align: center;
+            line-height: 300%;
+        }
+        
+        hr {
+            width: 70%;
+            border-color: black;
+        }
+        
+        .container3 {
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 10px 100px 10px 10px;
+            margin: 0 auto 0 20px;
+            background-color: #fff;
+            border-radius: 5px;
+            box-shadow: 0px 3px 10px -2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .main2 {
+            display: flex;
+            justify-content: center;
+            height: 75vh;
+            min-height: 500px;
+            padding: 10px;
+            margin-top: 50px;
+            align-items: center;
+        }
+        
+        .col3 {
+            float: left;
+            text-align: center;
+            line-height: 1.5;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+            margin: 40% -65% 0% 50%;
+        }
+        
+        .myButton:hover {
+            transform: scale(1.05);
+        }
+        
+        .autocomplete {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .autocomplete-items {
+            border: 1px solid #d4d4d4;
+            top: 100%;
+            left: 0;
+            right: 0;
+        }
+        
+        .autocomplete-items div {
+            padding: 10px;
+            cursor: pointer;
+            background-color: #fff;
+            border-bottom: 1px solid #d4d4d4;
+        }
+        
+        .autocomplete-items div:hover {
+            background-color: #e9e9e9;
+        }
+        
+        .autocomplete-active {
+            background-color: DodgerBlue !important;
+            color: #ffffff;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="container">
+        <form id="activity-form">
+            <h2 style="text-align: center;">Use this form for Activity Tagging</h2>
+            <div class="row">
+                <div class="input-field">
+                    <label for="service">Select a Service:</label>
+                    <select id="service" name="service">
+                        <option value="--"> -- </option>
+                        <option value="Plan Upgrade">Plan Upgrade</option>
+                        <option value="Prepaid to Postpaid">Prepaid to Postpaid</option>
+                    </select>
+                </div>
+                <div class="input-field">
+                    <label for="tag-id">Tagging:</label>
+                    <input type="text" id="tag-id" value="Select the Service" />
+                </div>
+                <div class="input-field">
+                    <label for="Plan">Select a Plan:</label>
+                    <select id="Plan" name="Plan">
+                        <option value="--"> -- </option>
+                        <optgroup label="Postpaid Unlimited+ Plans">
+                            <option value="Unlimited+">BIA Unlimited+</option>
+                            <option value="Unlimited+ Premium">BIA Unlimited+ Premium</option>
+                            <option value="Unlimited+ Platinum">BIA Unlimited+ Platinum</option>
+                            <option value="Unlimited+ VIP">BIA Unlimited+ VIP</option>
+                        </optgroup>
+                        <optgroup label="Postpaid +Essential /+Extra /+MAX Plans">
+                            <option value="+Essential">BIA +Essential</option>
+                            <option value="+Extra">BIA +Extra</option>
+                            <option value="+Max">BIA +Max</option>
+                        </optgroup>
+                        <optgroup label="Postpaid +Essential International Plans">
+                            <option value="+Essential India">BIA +Essential India</option>
+                            <option value="+Essential Philippines">BIA +Essential Philippines</option>
+                            <option value="+Essential Pakistan">BIA +Essential Pakistan</option>
+                            <option value="+Essential Bangladesh">BIA +Essential Bangladesh</option>
+                        </optgroup>
+                        <optgroup label="Postpaid +Extra International Plans">
+                            <option value="+Extra India">BIA +Extra India</option>
+                            <option value="+Extra Philippines">BIA +Extra Philippines</option>
+                            <option value="+Extra Pakistan">BIA +Extra Pakistan</option>
+                            <option value="+Extra Bangladesh">BIA +Extra Bangladesh</option>
+                        </optgroup>
+                        <optgroup label="Postpaid +Max International Plans">
+                            <option value="+Max India">BIA +Max India</option>
+                            <option value="+Max Philippines">BIA +Max Philippines</option>
+                            <option value="+Max Pakistan">BIA +Max Pakistan</option>
+                            <option value="+Max Bangladesh">BIA +Max Bangladesh</option>
+                        </optgroup>
+                        <optgroup label="Postpaid+ Lite Plan">
+                            <option value="Postpaid+ Lite India">Postpaid+ Lite India</option>
+                            <option value="Postpaid+ Lite Philippines">Postpaid+ Lite Philippines</option>
+                            <option value="Postpaid+ Lite Pakistan">Postpaid+ Lite Pakistan</option>
+                            <option value="Postpaid+ Lite Bangladesh">Postpaid+ Lite Bangladesh</option>
+                            <option value="Postpaid+ Lite Others">BIA Postpaid+ Lite</option>
+                        </optgroup>
+                        <optgroup label="Postpaid Mi-Fi Plans">
+                            <option value="Mobile Wi-Fi 150">Mobile Wi-Fi 150</option>
+                            <option value="Mobile Wi-Fi 199">Mobile Wi-Fi 199</option>
+                        </optgroup>
+                        <optgroup label="Legacy Flex Plan">
+                            <option value="Legacy Flex 100">Legacy Flex 100</option>
+                            <option value="Legacy Flex 110">Legacy Flex 110</option>
+                            <option value="Legacy Flex 120">Legacy Flex 120</option>
+                            <option value="Legacy Flex 125">Legacy Flex 125</option>
+                            <option value="Legacy Flex 150">Legacy Flex 150</option>
+                            <option value="Legacy Flex 200">Legacy Flex 200</option>
+                            <option value="Legacy Flex 60">Legacy Flex 60</option>
+                            <option value="Old Flex 150">Old Flex 150</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="input-field">
+                    <label for="discount-id">Discount:</label>
+                    <input type="text" id="discount-id" placeholder="Enter Discount" />
+                </div>
+                <div class="input-field" id="benefit-input">
+                    <label for="benefit-id">Plan Benefit:</label>
+                    <input type="text" id="benefit-id" value="XX GB Data_ XX Local Minutes_ XX International Minutes" />
+                </div>
+                <div class="input-field" id="benefit-options-container" style="display: none;">
+                    <label for="benefit-options">Select a Benefit:</label>
+                    <select id="benefit-options" name="benefit-options">
+                    </select>
+                </div>
+                <div class="input-field">
+                    <label for="paidaddon-id">Paid Add-on:</label>
+                    <input type="text" id="paidaddon-id" list="addon-list" placeholder="Enter Paid Add-on details" />
+                    <datalist id="addon-list">
+                        <option>India QR 10</option>
+                        <option>Bangladesh QR 10</option>
+                        <option>Philippines QR 10</option>
+                        <option>Pakistan QR 10</option>
+                        <option>India QR 35</option>
+                        <option>Bangladesh QR 35</option>
+                        <option>Philippines QR 35</option>
+                        <option>Pakistan QR 35</option>
+                        <option>Egypt QR 35</option>
+                        <option>Sri Lanka QR 35</option>
+                        <option>Rest of the World</option>
+                    </datalist>
+                </div>
+                <div class="input-field">
+                    <label for="freeaddon-id">Free Add-on:</label>
+                    <input type="text" id="freeaddon-id" placeholder="Enter Free Add-on details" />
+                </div>
+                <div class="input-field">
+                    <label for="billlimit">Bill Limit:</label>
+                    <input type="text" id="billlimit" placeholder="Enter Bill Limit" />
+                </div>
+                <div class="input-field">
+                    <label for="proratacharge-id">Pro Rata Charges:</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="proratacharge-id" placeholder="Calculate Pro Rata Charges" />
+                        <i class="fa fa-calculator icon" id="proratachargescal" style="font-size:24px"></i>
+                    </div>
+                </div>
+                <div class="input-field">
+                    <label for="proratabenefit-id">Pro Rata Benefit:</label>
+                    <div class="input-with-icon">
+                        <input type="text" id="proratabenefit-id" value="XX GB Data_ XX Local Minutes_ XX International Minutes" />
+                        <i class="fa fa-calculator icon" id="proratabenefitcal" style="font-size:24px"></i>
+                    </div>
+                </div>
+                <div class="input-field" id="prorataadj" style="display: none;">
+                    <label for="adjustment-id">Pro Rata Adjustment Amount:</label>
+                    <input type="text" id="adjustment-id" placeholder="Enter Pro Rata Adjustment Amount" />
+                </div>
+            </div>
+            <button class="myButton" id="resetbtn-main" style="padding: 5px; margin: 0px 0px 10px 0px; background-color: rgb(255, 0, 0); color: rgb(255, 255, 255); float: left;">Reset Data</button>
+            <button class="myButton" id="cpybtn" style="padding: 5px; margin: 0px 0px 10px 0px; background-color: rgb(18, 214, 0); color: rgb(255, 255, 255); margin-left: 50;">Copy Data</button>
+        </form>
+        <div id="amtcalculator" class="hidden">
+            <main class="main">
+                <div class="container2">
+                    <div class="column">
+                        <form>
+                            <div class="row">
+                                <div class="input-field">
+                                    <label for="actdate">Activation date</label>
+                                    <input type="date" id="actdate" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="billcycle">Bill Cycle</label>
+                                    <select id="billcycle" name="billcycle">
+                                    <option value="1"> 1st </option>
+                                    <option value="15"> 15th </option>
+                                </select>
+                                </div>
+                                <div class="input-field">
+                                    <label for="planvalue">Plan Value</label>
+                                    <input type="number" id="planvalue" value="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="discount">Discount (%)</label>
+                                    <input type="number" id="discountper" value="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="discountqr">Discount QR</label>
+                                    <input type="number" id="discountqr" value="0" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="addonqr">Add-on QR</label>
+                                    <div class="input-field-with-icon">
+                                        <input type="number" id="addonqr" value="0" />
+                                        <label id="addicon">+</label>
+                                    </div>
+                                </div>
+                                <div class="input-field" id="extra1" style="display: none; padding-top: 10px;">
+                                    <label for="addonqr1">Add-on QR</label>
+                                    <div class="input-field-with-icon" id="extra1inp">
+                                        <input type="number" id="addonqr1" style="width: 90%;" value="0" />
+                                        <label id="closeicon1">X</label>
+                                    </div>
+                                </div>
+                                <div class="input-field" id="extra2" style="display: none;">
+                                    <label for="addonqr2">Add-on QR</label>
+                                    <div class="input-field-with-icon" id="extra2inp">
+                                        <input type="number" id="addonqr2" style="width: 90%;" value="0" />
+                                        <label id="closeicon2">X</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="column2">
+                        <div class="row">
+                            <div class="col">
+                                <label style="font-weight: bold;padding: 10px 5px;">Pro Rate Amount</label><br/>
+                                <label style="font-weight: bold;" id="pro-1">QR 0.00</label><br/>
+                                <div id="pro-2-container"><label style="font-weight: bold;" id="pro-2">(QR -0.00)</label><br/></div>
+                                <div id="pro-3-container"><label style="font-weight: bold;" id="pro-3">(QR -0.00)</label><br/></div>
+                                <label style="font-weight: bold;" id="pro-4">QR 0.00</label><br/>
+                                <div id="pro-5-container" style="display: none;"><label style="font-weight: bold;" id="pro-5">QR 0.00</label><br/></div>
+                                <div id="pro-6-container" style="display: none;"><label style="font-weight: bold;" id="pro-6">QR 0.00</label><br/></div>
+                                <hr/>
+                                <label style="font-weight: bold;" id="final-prorata">QR 0.00</label>
+                            </div>
+                            <div class="col">
+                                <label style="font-weight: bold;padding: 10px 5px;">Advanced Rental</label><br/>
+                                <label style="font-weight: bold;" id="Adv-1">QR 0.00</label><br/>
+                                <div id="Adv-2-container"><label style="font-weight: bold;" id="Adv-2">(QR -0.00)</label><br/></div>
+                                <div id="Adv-3-container"><label style="font-weight: bold;" id="Adv-3">(QR -0.00)</label><br/></div>
+                                <label style="font-weight: bold;" id="Adv-4">QR 0.00</label><br/>
+                                <div id="Adv-5-container" style="display: none;"><label style="font-weight: bold;" id="Adv-5">QR 0.00</label><br/></div>
+                                <div id="Adv-6-container" style="display: none;"><label style="font-weight: bold;" id="Adv-6">QR 0.00</label><br/></div>
+                                <hr/>
+                                <label style="font-weight: bold;" id="final-advrental">QR 0.00</label>
+                            </div>
+                            <label style="font-weight: bold; line-height: 100px;" id="final-approxbill">Approximate First Bill : QR 0.00</label>
+                        </div>
+                        <button class="myButton" id="usebtn-charges" style="color: white; background-color: rgb(18, 214, 0); font-size: large; padding: 5px 15px 5px 15px; font-weight: bold; border-radius: 5px;">Use</button>
+                        <button class="myButton" id="resetbtn-charges" style="color: white; background-color: rgb(255, 0, 0); font-size: large; padding: 5px 10px 5px 10px; font-weight: bold; border-radius: 5px;">Clear</button>
+                    </div>
+                </div>
+        </div>
+        <div id="bencalculator" class="hidden">
+            <main class="main2">
+                <div class="container3">
+                    <div class="column">
+                        <form>
+                            <div class="row">
+                                <div class="input-field">
+                                    <label for="actdate2">Activation date</label>
+                                    <input type="date" id="actdate2" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="billcycle2">Bill Cycle</label>
+                                    <select id="billcycle2" name="billcycle2">
+                                        <option value="1"> 1st </option>
+                                        <option value="15"> 15th </option>
+                                    </select>
+                                </div>
+                                <div class="input-field">
+                                    <label for="plandata">Plan Data</label>
+                                    <input type="number" id="plandata" value="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="localmins">Plan Local Minutes</label>
+                                    <div class="input-field-with-icon" id="localminscheckchk">
+                                        <input type="checkbox" id="unlimited-checkbox" />
+                                        <label for="localminscheck">Unlimited</label>
+                                    </div>
+                                    <input type="number" id="localmins" value="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="Intmins">Plan International Mins</label>
+                                    <input type="number" id="Intmins" value="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                                </div>
+                                <div class="input-field">
+                                    <label for="smscount">Plan SMS Count</label>
+                                    <input type="number" id="smscount" value="0" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*)\./g, '$1');" />
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="column3">
+                        <div class="row">
+                            <div class="col3">
+                                <label style="font-weight: bold;padding: 10px 5px;">Pro Rate Benefits</label><br/>
+                                <label style="font-weight: bold;" id="pro-data">0 GB</label><br/>
+                                <label style="font-weight: bold;" id="pro-mins">0 Local Mins</label><br/>
+                                <label style="font-weight: bold;" id="pro-intmins">0 Intl. Mins</label><br/>
+                                <label style="font-weight: bold;" id="pro-sms">0 SMS</label><br/>
+                            </div>
+                        </div>
+                        <button class="myButton" id="usebtn-benefits" style="color: white; background-color: rgb(18, 214, 0); font-size: large; padding: 5px 10px 5px 10px; font-weight: bold; border-radius: 5px; margin: 10% 35% 0% 77%;">Use</button>
+                        <button class="myButton" id="resetbtn-benefits" style="color: white; background-color: rgb(255, 0, 0); font-size: large; padding: 5px 10px 5px 10px; font-weight: bold; border-radius: 5px; margin: 10% 35% 0% 75%;">Clear</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script>
+        var selecteddate;
+        var remindays = "";
+        var clicks = 0;
+        var closedate = 0;
+        var totalDays = "";
+        var proplanvalue = 0;
+        var prodiscountper = 0;
+        var prodiscountqr = 0;
+        var prodefaddon = 0;
+        var proaddon1 = 0;
+        var proaddon2 = 0;
+        var advplanvalue = 0;
+        var advdiscountper = 0;
+        var advdiscountqr = 0;
+        var advdefaddon = 0;
+        var advaddon1 = 0;
+        var advaddon2 = 0;
+        var finalproamt = 0;
+        var finaladvamt = 0;
+        var prodata = 0;
+        var prolocalmin = 0;
+        var prointmin = 0;
+        var prosms = 0;
+
+        // --- Core Functions (Calculations/Logic) ---
+
+        function cal() {
+            // Recalculate component values to 2 decimal places before final totals
+            proplanvalue = parseFloat(proplanvalue.toFixed(2));
+            advplanvalue = parseFloat(advplanvalue.toFixed(2));
+            prodiscountper = parseFloat(prodiscountper.toFixed(2));
+            advdiscountper = parseFloat(advdiscountper.toFixed(2));
+            prodefaddon = parseFloat(prodefaddon.toFixed(2));
+            advdefaddon = parseFloat(advdefaddon.toFixed(2));
+            proaddon1 = parseFloat(proaddon1.toFixed(2));
+            advaddon1 = parseFloat(advaddon1.toFixed(2));
+            proaddon2 = parseFloat(proaddon2.toFixed(2));
+            advaddon2 = parseFloat(advaddon2.toFixed(2));
+
+            if ((proplanvalue - prodiscountqr) < 0 && prodiscountper === 0) {
+                finalproamt = proplanvalue + prodefaddon + proaddon1 + proaddon2;
+                finaladvamt = advplanvalue - (advdiscountper + advdiscountqr) + advdefaddon + advaddon1 + advaddon2;
+                finalbillamt = finalproamt + finaladvamt;
+                // Displaying final amounts rounded to 2 decimal places
+                document.getElementById("final-prorata").innerHTML = "QR " + finalproamt.toFixed(2);
+                document.getElementById("final-advrental").innerHTML = "QR " + finaladvamt.toFixed(2);
+                document.getElementById("final-approxbill").innerHTML = "Approximate First Bill : QR " + finalbillamt.toFixed(2);
+            } else {
+                finalproamt = proplanvalue - (prodiscountper + prodiscountqr) + prodefaddon + proaddon1 + proaddon2;
+                finaladvamt = advplanvalue - (advdiscountper + advdiscountqr) + advdefaddon + advaddon1 + advaddon2;
+                finalbillamt = finalproamt + finaladvamt;
+                // Displaying final amounts rounded to 2 decimal places
+                document.getElementById("final-prorata").innerHTML = "QR " + finalproamt.toFixed(2);
+                document.getElementById("final-advrental").innerHTML = "QR " + finaladvamt.toFixed(2);
+                document.getElementById("final-approxbill").innerHTML = "Approximate First Bill : QR " + finalbillamt.toFixed(2);
+            }
+        }
+
+        function findClosestDate(selecteddate) {
+            var adjusteddate = new Date(selecteddate);
+            adjusteddate.setDate(adjusteddate.getDate() + 3);
+            var adjustedyear = adjusteddate.getFullYear();
+            var adjustedmonth = adjusteddate.getMonth();
+            var adjustedDay = adjusteddate.getDate();
+            var firstOfCurrentMonth = new Date(adjustedyear, adjustedmonth, 1);
+            var fifteenthOfCurrentMonth = new Date(adjustedyear, adjustedmonth, 15);
+            let closestDay;
+            if (adjusteddate < firstOfCurrentMonth) {
+                closestDay = 1;
+            } else if (adjusteddate < fifteenthOfCurrentMonth) {
+                closestDay = 15;
+            } else {
+                var firstOfNextMonth = new Date(adjustedyear, adjustedmonth + 1, 1);
+                closestDay = firstOfNextMonth.getDate();
+            }
+            if (closestDay == 1) {
+                document.getElementById("billcycle").value = "1";
+                document.getElementById("billcycle2").value = "1";
+                closedate = 1;
+            } else if (closestDay == 15) {
+                document.getElementById("billcycle").value = "15";
+                document.getElementById("billcycle2").value = "15";
+                closedate = 15;
+            }
+            remcal(closedate, selecteddate);
+        }
+
+        function remcal(closestDate, selecteddate) {
+            var input = new Date(selecteddate);
+            var adjustedDate = new Date(input);
+            adjustedDate.setDate(adjustedDate.getDate() + 3);
+            var adjustedYear = adjustedDate.getFullYear();
+            var adjustedMonth = adjustedDate.getMonth();
+            var adjustedDay = adjustedDate.getDate();
+            var inputYear = input.getFullYear();
+            var inputMonth = input.getMonth();
+            var startOfNextMonth = new Date(inputYear, inputMonth + 1, 1);
+            var endOfThisMonth = new Date(startOfNextMonth - 1);
+            var totalDaysInMonth = endOfThisMonth.getDate();
+
+            let targetDate;
+            if (adjustedDay < 15) {
+                targetDate = new Date(adjustedYear, adjustedMonth, 15);
+            } else {
+                let nextMonth = adjustedMonth + 1;
+                let nextYear = adjustedYear;
+                if (nextMonth > 11) {
+                    nextMonth = 0;
+                    nextYear += 1;
+                }
+                targetDate = new Date(nextYear, nextMonth, closestDate);
+            }
+            var differenceInMs = targetDate - input;
+            var remainingDays = Math.ceil(differenceInMs / (1000 * 60 * 60 * 24));
+            remindays = remainingDays;
+            totalDays = totalDaysInMonth;
+        }
+
+        function remcal2(closestDate, selecteddate) {
+            var input = new Date(selecteddate);
+            input = new Date(Date.UTC(input.getFullYear(), input.getMonth(), input.getDate()));
+
+            let targetDate = new Date(Date.UTC(input.getFullYear(), input.getMonth(), closestDate));
+
+            var inputYear = input.getFullYear();
+            var inputMonth = input.getMonth();
+            var startOfNextMonth = new Date(Date.UTC(inputYear, inputMonth + 1, 1));
+            var endOfThisMonth = new Date(startOfNextMonth - 1);
+            var totalDaysInMonth = endOfThisMonth.getUTCDate();
+
+            var differenceInMs = targetDate - input;
+            var remainingDays = Math.ceil(differenceInMs / (1000 * 60 * 60 * 24));
+
+            if (remainingDays < 1) {
+                let nextMonth = inputMonth + 1;
+                let nextYear = inputYear;
+                if (nextMonth > 11) {
+                    nextMonth = 0;
+                    nextYear += 1;
+                }
+                targetDate = new Date(nextYear, nextMonth, closestDate);
+            }
+
+            differenceInMs = targetDate - input;
+            remainingDays = Math.ceil(differenceInMs / (1000 * 60 * 60 * 24));
+            remindays = remainingDays;
+            totalDays = totalDaysInMonth;
+        }
+
+        function planvaluefunction() {
+            var price = parseFloat(document.getElementById("planvalue").value);
+            if (isNaN(price) || price === "" || price === 0) {
+                document.getElementById("planvalue").value = "0";
+                document.getElementById("pro-1").innerHTML = "QR 0.00";
+                document.getElementById("Adv-1").innerHTML = "QR 0.00";
+                proplanvalue = 0;
+                advplanvalue = 0;
+            } else {
+                var proamt = (price / totalDays) * remindays;
+                proplanvalue = parseFloat(proamt.toFixed(2));
+                advplanvalue = price;
+                document.getElementById("pro-1").innerText = "QR " + proplanvalue.toFixed(2);
+                document.getElementById("Adv-1").innerText = "QR " + advplanvalue.toFixed(2);
+            }
+            cal();
+        }
+
+        function discountperfunction() {
+            var DiscountInPercentage = parseFloat(document.getElementById("discountper").value);
+            if (isNaN(DiscountInPercentage) || DiscountInPercentage === "" || DiscountInPercentage === 0) {
+                document.getElementById("discountper").value = "0";
+                document.getElementById("pro-2").innerHTML = "(QR -0.00)";
+                document.getElementById("Adv-2").innerHTML = "(QR -0.00)";
+                document.getElementById("discountqr").disabled = false;
+                document.getElementById("discountqr").style.opacity = "100%";
+                document.getElementById("pro-3-container").style.display = "";
+                document.getElementById("Adv-3-container").style.display = "";
+                prodiscountper = 0;
+                advdiscountper = 0;
+            }
+            if (!isNaN(DiscountInPercentage) && DiscountInPercentage !== "" && DiscountInPercentage !== 0) {
+                document.getElementById("discountqr").disabled = true;
+                document.getElementById("discountqr").style.opacity = "20%";
+                document.getElementById("pro-3-container").style.display = "none";
+                document.getElementById("Adv-3-container").style.display = "none";
+                var price = parseFloat(document.getElementById("planvalue").value);
+                var proamt = (price / totalDays) * remindays;
+                var propercentageamt = (proamt / 100) * DiscountInPercentage;
+                var advpercentageamt = (price / 100) * DiscountInPercentage;
+                prodiscountper = parseFloat(propercentageamt.toFixed(2));
+                advdiscountper = advpercentageamt;
+                document.getElementById("pro-2-container").style.display = "";
+                document.getElementById("Adv-2-container").style.display = "";
+                document.getElementById("pro-2").innerText = "(QR -" + prodiscountper.toFixed(2) + ")";
+                document.getElementById("Adv-2").innerText = "(QR -" + advdiscountper.toFixed(2) + ")";
+            }
+            cal();
+        }
+
+        function discountqrfunction() {
+            var DiscountInQR = parseFloat(document.getElementById("discountqr").value);
+            if (isNaN(DiscountInQR) || DiscountInQR === "" || DiscountInQR === 0) {
+                document.getElementById("discountqr").value = "0";
+                document.getElementById("pro-3").innerHTML = "(QR -0.00)";
+                document.getElementById("Adv-3").innerHTML = "(QR -0.00)";
+                document.getElementById("discountper").disabled = false;
+                document.getElementById("discountper").style.opacity = "100%";
+                document.getElementById("pro-2-container").style.display = "";
+                document.getElementById("Adv-2-container").style.display = "";
+                prodiscountqr = 0;
+                advdiscountqr = 0;
+            }
+            if (!isNaN(DiscountInQR) && DiscountInQR !== "" && DiscountInQR !== 0) {
+                document.getElementById("discountper").disabled = true;
+                document.getElementById("discountper").style.opacity = "20%";
+                document.getElementById("pro-2-container").style.display = "none";
+                document.getElementById("Adv-2-container").style.display = "none";
+
+                prodiscountqr = DiscountInQR;
+                advdiscountqr = DiscountInQR;
+                document.getElementById("pro-3-container").style.display = "";
+                document.getElementById("Adv-3-container").style.display = "";
+                document.getElementById("pro-3").innerText = "(QR -" + prodiscountqr.toFixed(2) + ")";
+                document.getElementById("Adv-3").innerText = "(QR -" + advdiscountqr.toFixed(2) + ")";
+            }
+            cal();
+        }
+
+        function addonqrfunction() {
+            var addon = parseFloat(document.getElementById("addonqr").value);
+            if (isNaN(addon) || addon === "" || addon === 0) {
+                document.getElementById("addonqr").value = "0";
+                document.getElementById("pro-4").innerHTML = "QR 0.00";
+                document.getElementById("Adv-4").innerHTML = "QR 0.00";
+                prodefaddon = 0;
+                advdefaddon = 0;
+            } else {
+                var proamt = (addon / totalDays) * remindays;
+                prodefaddon = parseFloat(proamt.toFixed(2));
+                advdefaddon = addon;
+                document.getElementById("pro-4").innerText = "QR " + prodefaddon.toFixed(2);
+                document.getElementById("Adv-4").innerText = "QR " + advdefaddon.toFixed(2);
+            }
+            cal();
+        }
+
+        function addonqr1function() {
+            var addon1 = parseFloat(document.getElementById("addonqr1").value);
+            if (isNaN(addon1) || addon1 === "" || addon1 === 0) {
+                document.getElementById("addonqr1").value = "0";
+                document.getElementById("pro-5").innerHTML = "QR 0.00";
+                document.getElementById("Adv-5").innerHTML = "QR 0.00";
+                proaddon1 = 0;
+                advaddon1 = 0;
+            } else {
+                var proamt = (addon1 / totalDays) * remindays;
+                proaddon1 = parseFloat(proamt.toFixed(2));
+                advaddon1 = addon1;
+                document.getElementById("pro-5").innerText = "QR " + proaddon1.toFixed(2);
+                document.getElementById("Adv-5").innerText = "QR " + advaddon1.toFixed(2);
+            }
+            cal();
+        }
+
+        function addonqr2function() {
+            var addon2 = parseFloat(document.getElementById("addonqr2").value);
+            if (isNaN(addon2) || addon2 === "" || addon2 === 0) {
+                document.getElementById("addonqr2").value = "0";
+                document.getElementById("pro-6").innerHTML = "QR 0.00";
+                document.getElementById("Adv-6").innerHTML = "QR 0.00";
+                proaddon2 = 0;
+                advaddon2 = 0;
+            } else {
+                var proamt = (addon2 / totalDays) * remindays;
+                proaddon2 = parseFloat(proamt.toFixed(2));
+                advaddon2 = addon2;
+                document.getElementById("pro-6").innerText = "QR " + proaddon2.toFixed(2);
+                document.getElementById("Adv-6").innerText = "QR " + advaddon2.toFixed(2);
+            }
+            cal();
+        }
+
+        function plandatafunction() {
+            var data = parseFloat(document.getElementById("plandata").value);
+            if (isNaN(data) || data === "" || data === 0) {
+                document.getElementById("plandata").value = "0";
+                document.getElementById("pro-data").innerHTML = "0 GB";
+                prodata = 0;
+            } else {
+                var proplandata = (data / totalDays) * remindays;
+                prodata = Math.floor(proplandata);
+                document.getElementById("pro-data").innerText = prodata + " GB";
+            }
+        }
+
+        function planminsfunction() {
+            var mins = parseFloat(document.getElementById("localmins").value);
+            // Handles "Unlimited" toggle first
+            if (document.getElementById('unlimited-checkbox').checked) {
+                document.getElementById("pro-mins").innerHTML = "Unlimited Local Mins";
+                prolocalmin = "Unlimited";
+                return;
+            }
+
+            // Handle regular number input
+            if (isNaN(mins) || mins === "" || mins === 0) {
+                document.getElementById("localmins").value = "0";
+                document.getElementById("pro-mins").innerHTML = "0 Local Mins";
+                prolocalmin = 0;
+            } else {
+                var promins = (mins / totalDays) * remindays;
+                prolocalmin = Math.floor(promins);
+                document.getElementById("pro-mins").innerText = prolocalmin + " Local Mins";
+            }
+        }
+
+        function planintminfunction() {
+            var intmin = parseFloat(document.getElementById("Intmins").value);
+            if (isNaN(intmin) || intmin === "" || intmin === 0) {
+                document.getElementById("Intmins").value = "0";
+                document.getElementById("pro-intmins").innerHTML = "0 Intl. Mins";
+                prointmin = 0;
+            } else {
+                var prointmins = (intmin / totalDays) * remindays;
+                prointmin = Math.floor(prointmins);
+                document.getElementById("pro-intmins").innerText = prointmin + " Intl. Mins";
+            }
+        }
+
+        function plansmsfunction() {
+            var sms = parseFloat(document.getElementById("smscount").value);
+            if (isNaN(sms) || sms === "" || sms === 0) {
+                document.getElementById("smscount").value = "0";
+                document.getElementById("pro-sms").innerHTML = "0 SMS";
+                prosms = 0;
+            } else {
+                var prosms1 = (sms / totalDays) * remindays;
+                prosms = Math.floor(prosms1);
+                document.getElementById("pro-sms").innerText = prosms + " SMS";
+            }
+        }
+
+        function getprodata() {
+            var values = document.getElementById("final-prorata").textContent;
+            var numericValue = parseFloat(values.replace('QR ', '')).toFixed(2);
+            document.getElementById("proratacharge-id").value = "QR " + numericValue;
+            document.getElementById('amtcalculator').classList.add('hidden');
+        }
+
+        function usebtn() {
+            if (isNaN(prosms) || prosms === "" || prosms === 0) {
+                document.getElementById("proratabenefit-id").value = prodata + " GB Data_ " + prolocalmin + " Local Minutes_ " + prointmin + " International Minutes";
+            } else {
+                document.getElementById("proratabenefit-id").value = prodata + " GB Data_ " + prolocalmin + " Local Minutes_ " + prointmin + " International Minutes_ " + prosms + " SMS";
+            }
+            document.getElementById('bencalculator').classList.add('hidden');
+        }
+
+        // --- Date Helper Function ---
+        function setFirstOfMonth() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            return `${year}-${month}-01`;
+        }
+
+
+        // --- Reset Functions ---
+
+        function resetFormData() {
+            // Reset main form selects
+            document.getElementById("service").value = "--";
+            document.getElementById("Plan").value = "--";
+
+            // Manually trigger service change to reset tag-id and prorataadj visibility
+            document.getElementById("tag-id").value = "Select the Service";
+            document.getElementById('prorataadj').style.display = "none";
+
+            // Reset main form text inputs
+            document.getElementById('discount-id').value = "";
+            document.getElementById('paidaddon-id').value = "";
+            document.getElementById('freeaddon-id').value = "";
+            document.getElementById('billlimit').value = "";
+            document.getElementById('proratacharge-id').value = "";
+            document.getElementById('adjustment-id').value = "";
+            document.getElementById('benefit-id').value = "XX GB Data_ XX Local Minutes_ XX International Minutes";
+
+            // Hide benefit options container
+            document.getElementById("benefit-options-container").style.display = "none";
+            document.getElementById("benefit-input").style.display = "";
+
+            // Reset date inputs and recalculate initial dates
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('actdate').value = today;
+            document.getElementById('actdate2').value = today;
+            selecteddate = document.getElementById('actdate').value;
+            findClosestDate(selecteddate); // Sets billcycle/billcycle2 and closedate/remindays/totalDays
+
+            // Also reset the two hidden calculators completely
+            resetCharges();
+            resetBenefits();
+        }
+
+        function resetCharges() {
+            // Reset numerical variables
+            proplanvalue = 0;
+            prodiscountper = 0;
+            prodiscountqr = 0;
+            prodefaddon = 0;
+            proaddon1 = 0;
+            proaddon2 = 0;
+            advplanvalue = 0;
+            advdiscountper = 0;
+            advdiscountqr = 0;
+            advdefaddon = 0;
+            advaddon1 = 0;
+            advaddon2 = 0;
+            finalproamt = 0;
+            finaladvamt = 0;
+            finalbillamt = 0;
+            clicks = 0;
+
+            // Reset date fields to today and rerun date calculations
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('actdate').value = today;
+            selecteddate = today;
+            findClosestDate(selecteddate); // Sets billcycle and all related date variables
+
+            // Reset visibility
+            document.getElementById("pro-2-container").style.display = "";
+            document.getElementById("pro-3-container").style.display = "";
+            document.getElementById("pro-5-container").style.display = "none";
+            document.getElementById("pro-6-container").style.display = "none";
+            document.getElementById("Adv-2-container").style.display = "";
+            document.getElementById("Adv-3-container").style.display = "";
+            document.getElementById("Adv-5-container").style.display = "none";
+            document.getElementById("Adv-6-container").style.display = "none";
+            document.getElementById("extra1").style.display = "none";
+            document.getElementById("extra2").style.display = "none";
+            document.getElementById("addicon").style.display = "";
+
+            // Reset input fields
+            document.getElementById("discountqr").disabled = false;
+            document.getElementById("discountper").disabled = false;
+            document.getElementById("discountqr").style.opacity = "100%";
+            document.getElementById("discountper").style.opacity = "100%";
+            document.getElementById("planvalue").value = "0";
+            document.getElementById("discountper").value = "0";
+            document.getElementById("discountqr").value = "0";
+            document.getElementById("addonqr").value = "0";
+            document.getElementById("addonqr1").value = "0";
+            document.getElementById("addonqr2").value = "0";
+
+            // Reset display values
+            document.getElementById("pro-1").innerText = "QR 0.00";
+            document.getElementById("pro-2").innerText = "(QR -0.00)";
+            document.getElementById("pro-3").innerText = "(QR -0.00)";
+            document.getElementById("pro-4").innerText = "QR 0.00";
+            document.getElementById("pro-5").innerText = "QR 0.00";
+            document.getElementById("Adv-1").innerText = "QR 0.00";
+            document.getElementById("Adv-2").innerText = "(QR -0.00)";
+            document.getElementById("Adv-3").innerText = "(QR -0.00)";
+            document.getElementById("Adv-4").innerText = "QR 0.00";
+            document.getElementById("Adv-5").innerText = "QR 0.00";
+            document.getElementById("final-prorata").innerHTML = "QR 0.00";
+            document.getElementById("final-advrental").innerHTML = "QR 0.00";
+            document.getElementById("final-approxbill").innerHTML = "Approximate First Bill : QR 0.00";
+
+            // Re-run the main calculation logic to ensure the internal state (finalproamt/finaladvamt) is zero
+            planvaluefunction();
+            discountperfunction();
+            discountqrfunction();
+            addonqrfunction();
+
+            // Clear the main form's result field
+            document.getElementById("proratacharge-id").value = "";
+
+            // Hide the calculator modal
+            document.getElementById('amtcalculator').classList.add('hidden');
+        }
+
+        function resetBenefits() {
+            prodata = 0;
+            prolocalmin = 0;
+            prointmin = 0;
+            prosms = 0;
+
+            // Reset date fields to today
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('actdate2').value = today;
+            selecteddate = today;
+            findClosestDate(selecteddate); // Sets billcycle2 and all related date variables
+
+            document.getElementById("billcycle2").value = "1";
+            document.getElementById("plandata").value = "0";
+            document.getElementById("localmins").value = "0";
+            document.getElementById("Intmins").value = "0";
+            document.getElementById("smscount").value = "0";
+
+            // Clear Displayed Benefits
+            document.getElementById("pro-data").innerHTML = "0 GB";
+            document.getElementById("pro-mins").innerHTML = "0 Local Mins";
+            document.getElementById("pro-intmins").innerHTML = "0 Intl. Mins";
+            document.getElementById("pro-sms").innerHTML = "0 SMS";
+
+            // Uncheck the "Unlimited" checkbox and re-enable input
+            document.getElementById("unlimited-checkbox").checked = false;
+            document.getElementById("localmins").disabled = false;
+
+            // Re-run benefit calculation functions to reset the internal state
+            plandatafunction();
+            planminsfunction();
+            planintminfunction();
+            plansmsfunction();
+
+            // Hide the calculator modal
+            document.getElementById('bencalculator').classList.add('hidden');
+
+            // Optional: Also clear the result field on the main form
+            document.getElementById("proratabenefit-id").value = "XX GB Data_ XX Local Minutes_ XX International Minutes";
+        }
+
+
+        // --- Initialization and Event Listeners ---
+
+        // Initial setup for dates - Runs once on page load
+        document.addEventListener('DOMContentLoaded', (event) => {
+            const today = new Date().toISOString().slice(0, 10);
+            document.getElementById('actdate').value = today;
+            document.getElementById('actdate2').value = today;
+            selecteddate = today;
+            findClosestDate(selecteddate);
+            // Force calculation updates for initial state
+            planvaluefunction();
+            plandatafunction();
+        });
+
+        // Main form buttons
+        document.getElementById('resetbtn-main').addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent default action (critical for this fix)
+            resetFormData();
+        });
+
+        document.getElementById('cpybtn').addEventListener('click', function(event) {
+            event.preventDefault();
+            // Copy data logic (already implemented in original code)
+            var formData = '';
+            var inputs = document.querySelectorAll('#activity-form input[type="text"], #activity-form select');
+            inputs.forEach(function(input) {
+                if (input.offsetParent !== null) {
+                    var label = document.querySelector('label[for="' + input.id + '"]');
+                    if (label && label.textContent) {
+                        // Clean up label text
+                        let labelText = label.textContent.replace(':', '').trim();
+                        if (labelText === "Select a Service") labelText = "Service";
+                        if (labelText === "Select a Plan") labelText = "Plan";
+
+                        var inputValue = '';
+                        if (input.tagName === 'SELECT' && input.selectedIndex !== -1) {
+                            var selectedOption = input.options[input.selectedIndex];
+                            inputValue = selectedOption ? selectedOption.text : '';
+                        } else if (input.tagName !== 'SELECT') {
+                            inputValue = input.value;
+                        }
+                        formData += labelText + ": " + inputValue + '\n';
+                    }
+                }
+            });
+            var textarea = document.createElement('textarea');
+            textarea.value = formData;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                alert('Data copied!');
+            } catch (err) {
+                alert('Failed to copy data: ', err);
+            }
+            document.body.removeChild(textarea);
+        });
+
+        // Calculator toggle buttons
+        document.getElementById("proratachargescal").addEventListener("click", function() {
+            document.getElementById('amtcalculator').classList.toggle('hidden');
+            document.getElementById('bencalculator').classList.add('hidden');
+
+            // FIX: Set date to 1st of month when calculator is opened
+            const firstOfMonth = setFirstOfMonth();
+            document.getElementById('actdate').value = firstOfMonth;
+            document.getElementById('actdate2').value = firstOfMonth;
+            selecteddate = firstOfMonth;
+            findClosestDate(selecteddate);
+            planvaluefunction(); // Recalculate charges immediately
+        });
+
+        document.getElementById("proratabenefitcal").addEventListener("click", function() {
+            document.getElementById('bencalculator').classList.toggle('hidden');
+            document.getElementById('amtcalculator').classList.add('hidden');
+
+            // FIX: Set date to 1st of month when calculator is opened
+            const firstOfMonth = setFirstOfMonth();
+            document.getElementById('actdate').value = firstOfMonth;
+            document.getElementById('actdate2').value = firstOfMonth;
+            selecteddate = firstOfMonth;
+            findClosestDate(selecteddate);
+            plandatafunction(); // Recalculate benefits immediately
+            planminsfunction();
+            planintminfunction();
+            plansmsfunction();
+        });
+
+        // Calculator Use/Clear Buttons
+        document.getElementById('usebtn-charges').addEventListener('click', function(event) {
+            event.preventDefault(); // Prevent form submission if button is default type
+            getprodata();
+        });
+        document.getElementById('resetbtn-charges').addEventListener('click', function(event) {
+            event.preventDefault();
+            resetCharges();
+        });
+        document.getElementById('usebtn-benefits').addEventListener('click', function(event) {
+            event.preventDefault();
+            usebtn();
+        });
+        document.getElementById('resetbtn-benefits').addEventListener('click', function(event) {
+            event.preventDefault();
+            resetBenefits();
+        });
+
+
+        // Main form selection logic
+        document.getElementById("service").addEventListener("change", function() {
+            var selectedser = this.value;
+            if (selectedser == "Plan Upgrade") {
+                document.getElementById('tag-id').value = "#Plan Upgraded";
+                document.getElementById('prorataadj').style.display = "";
+            } else if (selectedser == "Prepaid to Postpaid") {
+                document.getElementById('tag-id').value = "#Migrated to Postpaid";
+                document.getElementById('prorataadj').style.display = "none";
+            } else {
+                document.getElementById('tag-id').value = "Select the Service";
+                document.getElementById('prorataadj').style.display = "none";
+            }
+        });
+
+        document.getElementById("Plan").addEventListener("change", function() {
+            var selectedser = this.value;
+            var benefitcontainer = document.getElementById("benefit-id");
+            var benefitOptionsContainer = document.getElementById("benefit-options-container");
+            var benefitOptions = document.getElementById("benefit-options");
+
+            const EssentialPlanBenefits = {
+                Essential: ['15 GB Data_500 Local Minutes_ 50 International Minutes', '10 GB Data_Unlimited Local Minutes_ 50 International Minutes']
+            };
+            const EssentialInternationalPlanBenefits = {
+                Essential_India: ['10 GB Data_Unlimited Local Minutes_ 300 International Minutes', '15 GB Data_500 Local Minutes_ 300 International Minutes'],
+                Essential_Philippines: ['10 GB Data_Unlimited Local Minutes_ 150 International Minutes', '15 GB Data_500 Local Minutes_ 150 International Minutes'],
+                Essential_Pakistan: ['10 GB Data_Unlimited Local Minutes_ 150 International Minutes', '15 GB Data_500 Local Minutes_ 150 International Minutes'],
+                Essential_Bangladesh: ['10 GB Data_Unlimited Local Minutes_ 300 International Minutes', '15 GB Data_500 Local Minutes_ 300 International Minutes'],
+                Postpaid_Plus_Lite_Others: ['10 GB Data_380 Local Minutes_50 International Minutes', '2 GB Data_70 Local Minutes']
+            };
+
+            const setSingleBenefit = (value) => {
+                benefitOptionsContainer.style.display = "none";
+                document.getElementById("benefit-input").style.display = "";
+                benefitcontainer.value = value;
+            };
+
+            const setMultipleBenefits = (optionsArray, key) => {
+                document.getElementById("benefit-input").style.display = "none";
+                benefitOptionsContainer.style.display = "";
+                benefitOptions.innerHTML = "";
+                optionsArray[key].forEach(function(plan) {
+                    var option = document.createElement('option');
+                    option.value = plan.toLowerCase();
+                    option.textContent = plan;
+                    benefitOptions.appendChild(option);
+                });
+            };
+
+            switch (selectedser) {
+                case "--":
+                    setSingleBenefit("XX GB Data_ XX Local Minutes_ XX International Minutes");
+                    break;
+                case "Unlimited+":
+                    setSingleBenefit("75 GB Data_Unlimited Local Minutes_200 International Minutes");
+                    break;
+                case "Unlimited+ Premium":
+                    setSingleBenefit("250 GB Data_Unlimited Local Minutes_300 International Minutes");
+                    break;
+                case "Unlimited+ Platinum":
+                    setSingleBenefit("500 GB Data_Unlimited Local Minutes_400 International Minutes");
+                    break;
+                case "Unlimited+ VIP":
+                    setSingleBenefit("750 GB Data_Unlimited Local Minutes_1000 International Minutes");
+                    break;
+
+                case "+Essential":
+                    setMultipleBenefits(EssentialPlanBenefits, "Essential");
+                    break;
+
+                case "+Extra":
+                    setSingleBenefit("30 GB Data_Unlimited Local Minutes_ 50 International Minutes");
+                    break;
+                case "+Max":
+                    setSingleBenefit("40 GB Data_Unlimited Local Minutes_ 50 International Minutes");
+                    break;
+
+                case "+Essential India":
+                    setMultipleBenefits(EssentialInternationalPlanBenefits, "Essential_India");
+                    break;
+                case "+Essential Philippines":
+                    setMultipleBenefits(EssentialInternationalPlanBenefits, "Essential_Philippines");
+                    break;
+                case "+Essential Pakistan":
+                    setMultipleBenefits(EssentialInternationalPlanBenefits, "Essential_Pakistan");
+                    break;
+                case "+Essential Bangladesh":
+                    setMultipleBenefits(EssentialInternationalPlanBenefits, "Essential_Bangladesh");
+                    break;
+
+                case "+Extra India":
+                    setSingleBenefit("30 GB Data_Unlimited Local Minutes_300 International Minutes");
+                    break;
+                case "+Extra Philippines":
+                    setSingleBenefit("30 GB Data_Unlimited Local Minutes_150 International Minutes");
+                    break;
+                case "+Extra Pakistan":
+                    setSingleBenefit("30 GB Data_Unlimited Local Minutes_150 International Minutes");
+                    break;
+                case "+Extra Bangladesh":
+                    setSingleBenefit("30 GB Data_Unlimited Local Minutes_300 International Minutes");
+                    break;
+
+                case "+Max India":
+                    setSingleBenefit("40 GB Data_Unlimited Local Minutes_300 International Minutes");
+                    break;
+                case "+Max Philippines":
+                    setSingleBenefit("40 GB Data_Unlimited Local Minutes_150 International Minutes");
+                    break;
+                case "+Max Pakistan":
+                    setSingleBenefit("40 GB Data_Unlimited Local Minutes_150 International Minutes");
+                    break;
+                case "+Max Bangladesh":
+                    setSingleBenefit("40 GB Data_Unlimited Local Minutes_300 International Minutes");
+                    break;
+
+                case "Postpaid+ Lite India":
+                    setSingleBenefit("10 GB Data_380 Local Minutes_300 India Minutes");
+                    break;
+                case "Postpaid+ Lite Philippines":
+                    setSingleBenefit("10 GB Data_380 Local Minutes_150 Philippines Minutes");
+                    break;
+                case "Postpaid+ Lite Pakistan":
+                    setSingleBenefit("10 GB Data_380 Local Minutes_150 Pakistan Minutes");
+                    break;
+                case "Postpaid+ Lite Bangladesh":
+                    setSingleBenefit("10 GB Data_380 Local Minutes_300 Bangladesh Minutes");
+                    break;
+                case "Postpaid+ Lite Others":
+                    setMultipleBenefits(EssentialInternationalPlanBenefits, "Postpaid_Plus_Lite_Others");
+                    break;
+
+                case "Legacy Flex 100":
+                    setSingleBenefit("1000 Flexes_700 MB Data");
+                    break;
+                case "Legacy Flex 110":
+                    setSingleBenefit("1300 Flexes_1 GB Data");
+                    break;
+                case "Legacy Flex 120":
+                    setSingleBenefit("400 Flexes_8 GB Data");
+                    break;
+                case "Legacy Flex 125":
+                    setSingleBenefit("500 Flexes_8.5 GB Data");
+                    break;
+                case "Legacy Flex 150":
+                    setSingleBenefit("1200 Flexes_12 GB Data");
+                    break;
+                case "Legacy Flex 200":
+                    setSingleBenefit("2800 Flexes_2 GB Data");
+                    break;
+                case "Legacy Flex 60":
+                    setSingleBenefit("300 Flexes_700 MB Data");
+                    break;
+                case "Old Flex 150":
+                    setSingleBenefit("1800 Flexes_1.5 GB Data");
+                    break;
+
+                default:
+                    setSingleBenefit("XX GB Data_ XX Local Minutes_ XX International Minutes");
+                    break;
+            }
+        });
+
+        document.getElementById("benefit-options").addEventListener("change", function() {
+            document.getElementById("benefit-id").value = this.options[this.selectedIndex].textContent;
+        });
+
+        // Calculator input field change handlers
+        const dateChangeHandler = (targetId, syncId) => {
+            selecteddate = document.getElementById(targetId).value;
+            if (syncId) document.getElementById(syncId).value = selecteddate;
+            findClosestDate(selecteddate);
+            planvaluefunction();
+            discountperfunction();
+            discountqrfunction();
+            addonqrfunction();
+            plandatafunction();
+            planminsfunction();
+            planintminfunction();
+            plansmsfunction();
+        };
+
+        const cycleChangeHandler = (targetId, syncId) => {
+            document.getElementById(syncId).value = document.getElementById(targetId).value;
+            closedate = document.getElementById(targetId).value;
+            remcal2(closedate, selecteddate);
+            planvaluefunction();
+            discountperfunction();
+            discountqrfunction();
+            addonqrfunction();
+            plandatafunction();
+            planminsfunction();
+            planintminfunction();
+            plansmsfunction();
+        };
+
+        document.getElementById('actdate').addEventListener('change', () => dateChangeHandler('actdate', 'actdate2'));
+        document.getElementById('actdate2').addEventListener('change', () => dateChangeHandler('actdate2', 'actdate'));
+        document.getElementById('billcycle').addEventListener('change', () => cycleChangeHandler('billcycle', 'billcycle2'));
+        document.getElementById('billcycle2').addEventListener('change', () => cycleChangeHandler('billcycle2', 'billcycle'));
+
+
+        // Amount Calculator input event listeners
+        document.getElementById('planvalue').addEventListener("input", planvaluefunction);
+        document.getElementById('discountper').addEventListener("input", discountperfunction);
+        document.getElementById('discountqr').addEventListener("input", discountqrfunction);
+        document.getElementById('addonqr').addEventListener("input", addonqrfunction);
+        document.getElementById('addonqr1').addEventListener("input", addonqr1function);
+        document.getElementById('addonqr2').addEventListener("input", addonqr2function);
+        document.getElementById('addicon').addEventListener("click", function() {
+            if (clicks === 0) {
+                document.getElementById("extra1").style.display = "";
+                document.getElementById("pro-5-container").style.display = "";
+                document.getElementById("Adv-5-container").style.display = "";
+                clicks = 1;
+            } else if (clicks === 1) {
+                document.getElementById("extra2").style.display = "";
+                document.getElementById("pro-6-container").style.display = "";
+                document.getElementById("Adv-6-container").style.display = "";
+                document.getElementById("addicon").style.display = "none";
+                clicks = 2;
+            }
+        });
+
+        document.getElementById('closeicon1').addEventListener("click", function() {
+            proaddon1 = 0;
+            advaddon1 = 0;
+            document.getElementById("extra1").style.display = "none";
+            document.getElementById("pro-5-container").style.display = "none";
+            document.getElementById("Adv-5-container").style.display = "none";
+            document.getElementById("addonqr1").value = "0";
+            document.getElementById("addicon").style.display = "";
+            clicks = Math.max(0, clicks - 1);
+            if (clicks === 1 && document.getElementById("extra2").style.display === "") {
+                // If closing 1 when 2 is open, shift 2's values to 1's position
+                document.getElementById("addonqr1").value = document.getElementById("addonqr2").value;
+                document.getElementById("addonqr2").value = "0";
+                document.getElementById("extra2").style.display = "none";
+                document.getElementById("pro-6-container").style.display = "none";
+                document.getElementById("Adv-6-container").style.display = "none";
+                // Rerun calculations to update moved value
+                addonqr1function();
+            } else {
+                cal();
+            }
+        });
+
+        document.getElementById('closeicon2').addEventListener("click", function() {
+            proaddon2 = 0;
+            advaddon2 = 0;
+            document.getElementById("extra2").style.display = "none";
+            document.getElementById("pro-6-container").style.display = "none";
+            document.getElementById("Adv-6-container").style.display = "none";
+            document.getElementById("addonqr2").value = "0";
+            document.getElementById("addicon").style.display = "";
+            clicks = 1;
+            cal();
+        });
+
+
+        // Benefit Calculator input event listeners
+        document.getElementById('plandata').addEventListener("input", plandatafunction);
+        document.getElementById('localmins').addEventListener("input", planminsfunction);
+        document.getElementById('Intmins').addEventListener("input", planintminfunction);
+        document.getElementById('smscount').addEventListener("input", plansmsfunction);
+
+        // This handler now ensures that when the checkbox is toggled, it immediately calls planminsfunction
+        document.getElementById('unlimited-checkbox').addEventListener('change', function() {
+            if (this.checked) {
+                document.getElementById("localmins").value = "9999";
+                document.getElementById("localmins").disabled = true;
+            } else {
+                document.getElementById("localmins").value = "0";
+                document.getElementById("localmins").disabled = false;
+            }
+            planminsfunction();
+        });
+
+        // Input clean-up on focus in (to clear "0")
+        const numberInputs = ['planvalue', 'discountper', 'discountqr', 'addonqr', 'addonqr1', 'addonqr2', 'plandata', 'localmins', 'Intmins', 'smscount'];
+        numberInputs.forEach(id => {
+            document.getElementById(id).addEventListener("focusin", function() {
+                if (this.value === "0") {
+                    this.value = "";
+                }
+            });
+            document.getElementById(id).addEventListener("focusout", function() {
+                if (this.value === "") {
+                    this.value = "0";
+                }
+            });
+        });
+
+
+        // Text input auto-uppercase
+        document.getElementById("discount-id").addEventListener("input", function(event) {
+            event.target.value = event.target.value.toUpperCase();
+        });
+        document.getElementById("freeaddon-id").addEventListener("input", function(event) {
+            event.target.value = event.target.value.toUpperCase();
+        });
+    </script>
+</body>
+
+</html>
